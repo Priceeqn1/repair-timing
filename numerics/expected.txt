@@ -1,0 +1,9 @@
+U=1/100, duration=10, rho=80/100, gamma=130/100 percentage in (282/100, 283/100)
+U=1/100, duration=10, rho=95/100, gamma=105/100 percentage in (683/100, 684/100)
+U=1/100, duration=5, rho=80/100, gamma=130/100 percentage in (573/100, 574/100)
+U=1/100, duration=5, rho=95/100, gamma=105/100 percentage in (1443/100, 1444/100)
+U=5/100, duration=10, rho=80/100, gamma=130/100 percentage in (253/100, 254/100)
+U=5/100, duration=10, rho=95/100, gamma=105/100 percentage in (224/100, 225/100)
+U=5/100, duration=5, rho=80/100, gamma=130/100 percentage in (522/100, 523/100)
+U=5/100, duration=5, rho=95/100, gamma=105/100 percentage in (283/100, 284/100)
+All eight enclosures and four orderings verified.

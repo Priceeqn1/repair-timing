@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+title: "Optimal timing of repair in a population with inherited damage: Reproducibility code"
+version: "1.0.0"
+authors:
+  - family-names: Hardisty
+    given-names: Ben
+license: MIT
+repository-code: "https://github.com/Priceeqn1/repair-timing"
+message: "Please cite the version of the software used in your analysis."
+abstract: >-
+  Python code and reference outputs for the numerical results in manuscript v29.
+  The calculations compare terminal damage frequencies and cumulative two-lesion
+  births in a population with inherited damage. They reproduce three main figures
+  and a supplementary figure, evaluate the displacement of the repair pulse,
+  and check interval bounds for specific schedules and single-marker contrasts.
+keywords:
+  - optimal control
+  - population dynamics
+  - inherited damage
+  - interval arithmetic

@@ -6,12 +6,12 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.stats import binom, poisson
 
-from pulse_table import EPSILON, T, ZETA_RHO, ZETA_GAMMA
+EPSILON, T, ZETA_RHO, ZETA_GAMMA = 0.5, 20.0, 0.8, 1.3
 
 MEAN = 0.05
 PULSE_WIDTH = 10.0
 PULSE_HEIGHT = 0.1
-OUTPUT = Path(__file__).resolve().parents[1] / "tables" / "poisson-values.tex"
+OUTPUT = Path(__file__).resolve().parent / "poisson-values.txt"
 
 
 def integrate(depth, *, finite_loci, start, method, tolerance):
