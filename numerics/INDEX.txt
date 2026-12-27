@@ -1,0 +1,24 @@
+Optimal timing of repair in a population with inherited damage
+Ben Hardisty
+
+Read README.md for installation and execution instructions.
+The driver reproduce.py runs the thirteen scripts below.
+requirements.txt lists the pinned Python dependencies.
+
+figures.py               Figures 1 to 3 and placement.csv, trajectories.csv, caps.csv
+selection.py             Figure SM2 and selection.csv
+returns.py               Transitions from two lesions to one in returns.csv
+threshold.py             Sufficient bound for Corollary 5.3
+poisson_limit.py         Many-locus comparisons in poisson-values.txt
+certify_shift.py         Interval bounds for the small shift in Supplement SM4.2
+certify_selection.py     Interval checks for Figure SM2 compared with expected.txt
+one_marker.py            Marker frequency, exposure and parental births
+one_marker_selection.py  Interval checks and one_marker_selection.csv
+
+raw_series.py            Raw birth count coefficients using population.py
+displacement.py          Formula and endpoint check in displacement.txt
+certify_critical.py      Rational three-locus proof in critical.txt
+compare_shifts.py        Certified fixed-start savings in compare_shifts.txt
+
+population.py is the shared rational polynomial module.
+raw_series.txt records the remaining coefficient checks.

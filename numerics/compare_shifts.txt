@@ -1,0 +1,5 @@
+Numerical stationary start 5.00790482, comparison start 5.008
+Certified saving at comparison start per 10000: [1.8649245e-5 +/- 6.15e-13]
+Numerical stationary start 4.74634109, comparison start 4.746
+Certified saving at comparison start per 10000: [0.082122250570745897795639 +/- 4.95e-25]
+Ratio of savings at the two comparison starts: [4403.5160 +/- 8.44e-5]

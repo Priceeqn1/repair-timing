@@ -1,10 +1,12 @@
-# Repair timing in damage-structured populations
+# Optimal timing of repair in a population with inherited damage
 
-Reproducibility code for Ben Hardisty, *When does the timing of repair matter? A transport equation for damage-structured populations*, manuscript v12. All results use model-generated data. Each simulation starts from the parameters in the corresponding script.
+Ben Hardisty · Software v1.0.0 · Manuscript v29
 
-## Reproduce the paper
+This software reproduces the numerical results for a population with heritable, repairable damage. The two objectives count different events. One counts cells carrying two lesions at sampling. The other counts births into the two-lesion class from parents with fewer lesions.
 
-From the repository root, use Python 3.12 and run:
+## Reproduce the results
+
+Use Python 3.12. No external data or TeX installation is required.
 
 ```sh
 python3.12 -m venv .venv
@@ -13,25 +15,21 @@ python -m pip install -r requirements.txt
 python reproduce.py
 ```
 
-On Windows, activate the virtual environment with `.venv\Scripts\activate`. Run from a fresh checkout to compare against the committed reference tables. The runner regenerates the LaTeX values for Tables 1, 2 and 4 in `tables/`, compares them with the starting files, and prints the Table 3 contributions, numerical estimates, interval certificates and symbolic checks. The GitHub Actions workflow runs the same command on pushes and pull requests and checks for changes to the committed table values.
+On Windows, activate the environment with `.venv\Scripts\activate`. The runner verifies the SHA-256 checksums of the 30 files in [numerics](numerics/), then runs all 13 calculations in a temporary directory without preloading the six CSV files or the Poisson results. It compares regenerated values with the references and copies the checked results and four figure PDFs to `build/`. The reference files stay unchanged.
 
-| Manuscript result | Standalone command | What to compare |
-|---|---|---|
-| Tables 1–2, five-locus comparisons | `python numerics/pulse_table.py` | Terminal repair gives 34.4% fewer two-hit cells at census than centered repair. Centered repair gives 2.75% fewer births into class 2 from below than terminal repair. |
-| Section 6.1, best translation at finite input | Same command | DOP853 and Radau give a minimizing pulse start near 5.0079 for the five-locus example at per-locus input 0.01. |
-| Table 3, feedback and repair return | `python mechanism/mechanism.py` | At mortality factors 1.21 and 1.30 the adjacent-locus slopes round to −0.456650 and +0.035127. |
-| Table 4, Poisson comparison | `python numerics/poisson_limit.py` | At genome-wide input 0.05 the two schedule comparisons give reductions of 33.8% and 2.67%, respectively. |
-| Section 6, strict finite-input comparison | `python validated_pulse/certify.py` | Moving the start from 5 to 5.008 saves between 1.86492453 × 10⁻⁷ and 1.86492454 × 10⁻⁷ qualifying births per 100 cells. |
-| Appendix E, mortality crossing | `python mortality_crossing/certify_crossing.py` | The unique crossing on [1.21, 1.30] lies between 1.292102191403424 and 1.292102191403426. |
+Run `python reproduce.py --check-only` to check the files without installing scientific packages. For identical CSV and Poisson file bytes, use `python reproduce.py --strict`. The default comparison permits relative and absolute tolerances of 1e-9 for CSV numbers to accommodate differences in floating-point calculations. The interval checks inside the scripts apply in both reproduction modes. The PDF check in the runner verifies file structure at the beginning and end of each file. Plot bytes can vary with fonts and platform.
 
-The pulse comparison and mortality bracket use outward-rounded interval arithmetic. The estimate of the minimizing start comes from numerical optimization over translations of the prescribed pulse. The mathematical derivations and algorithm details accompany the scripts in each subdirectory.
+## Find a result
 
-## Optional BootLoops checks
+| Manuscript result | Calculation |
+| --- | --- |
+| Figures 1–3 and SM2 | `figures.py`, `selection.py` |
+| Pulse displacement, exceptional locus count and fixed-start savings | `raw_series.py`, `displacement.py`, `certify_critical.py`, `certify_shift.py`, `compare_shifts.py` |
+| Section 7.1 marker exposure and birth contrasts | `one_marker.py`, `one_marker_selection.py` |
+| Selection, many-locus comparison and sufficient input threshold | `certify_selection.py`, `returns.py`, `poisson_limit.py`, `threshold.py` |
 
-For a second evaluation of the mortality bracket and a second integration of the nonlinear pulse comparison, use the tested BootLoops revision:
+The [calculation guide](numerics/README.md) gives units, script dependencies and reference values. The interval checks at input 0.01 compare specified pulse starts. The nearby stationary starts are numerical estimates. Global optimality in the paper is a small-input theorem.
 
-```sh
-git clone https://github.com/BootLoops-ai/bootloops ../bootloops
-git -C ../bootloops checkout 95dfb7251f00d05a1c5a5184bde1a2ce5ebad270
-python reproduce.py --bootloops ../bootloops
-```
+## Provenance and reuse
+
+The files in `numerics/` are the contents of the v29 supplementary code archive, including its original driver. The [earlier implementation](https://github.com/Priceeqn1/repair-timing/tree/4077fae803ef72451727f6a85ba575ed5ef53217) accompanies manuscript v12. See [CITATION.cff](CITATION.cff) for citation metadata. The v29 software and bundled outputs are distributed under the [MIT License](LICENSE).
